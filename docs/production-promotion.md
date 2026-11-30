@@ -90,7 +90,7 @@ in. The first also needs `kubectl` with read access to the cluster, and `jq`.
      digest.
    - Argo `codeai-production` is Synced and Healthy, with the new pods Running.
    - In Grafana, on the "ActiveJob — Overview" dashboard with `$environment` set
-     to `production`, the "Jobs performed by platform" panel shows `k8s success`
+     to `production`, the "Jobs performed by platform" panel shows `eks success`
      datapoints after the promotion. See
      [Worker job outcomes](#worker-job-outcomes) for how to read the panel and
      what to check when it shows nothing.
@@ -241,19 +241,19 @@ exits in seconds. Web pods use the chart default.
 ### Worker job outcomes
 
 The "Jobs performed by platform" panel counts job attempts per minute, by the
-platform whose worker ran them (`ec2` or `k8s`) and by how the attempt ended. It
+platform whose worker ran them (`ec2` or `eks`) and by how the attempt ended. It
 reads the `PerformCount` metric in the `code-dot-org/ActiveJob` CloudWatch
 namespace, which workers push within about a minute of finishing a job.
 
-- `k8s success` datapoints after the promotion are evidence that the worker is
+- `eks success` datapoints after the promotion are evidence that the worker is
   taking jobs and finishing them.
-- `k8s failure` datapoints need a look. Honeybadger and Sentry have the
+- `eks failure` datapoints need a look. Honeybadger and Sentry have the
   exception.
-- No `k8s` data means no recent evidence of completion. It does not mean the
+- No `eks` data means no recent evidence of completion. It does not mean the
   worker is healthy. The worker may be idle (it takes low-priority jobs only),
   broken, or unable to push metrics.
 
-When there is no `k8s` data, check:
+When there is no `eks` data, check:
 
 - `locked_by` on running `delayed_jobs` rows. It names the pod that holds each
   job.
