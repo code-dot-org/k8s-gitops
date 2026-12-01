@@ -2,4 +2,4 @@ apiVersion: v2
 name: networking
 description: Local chart for EKS Auto Mode ingress resources and the shared frontend node pool
 type: application
-version: 0.1.1
+version: 0.1.2
