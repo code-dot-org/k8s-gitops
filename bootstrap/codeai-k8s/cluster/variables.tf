@@ -39,19 +39,38 @@ variable "kubernetes_version" {
 }
 
 variable "cluster_admin_role_arns" {
-  description = "IAM role ARNs granted EKS cluster-admin access and KMS key administration for secrets encryption."
+  description = "IAM role ARNs granted EKS cluster-admin access and KMS key administration for secrets encryption. For Identity Center roles use cluster_admin_sso_permission_sets instead."
   type        = list(string)
   default = [
-    "arn:aws:iam::475661607190:role/Engineering_FullAccess",
     "arn:aws:iam::475661607190:role/GoogleSignInAdmin",
   ]
 }
 
+variable "cluster_admin_sso_permission_sets" {
+  description = "IAM Identity Center permission set names granted EKS cluster-admin access and KMS key administration. Names only, e.g. InfraEngineer-BreakGlass; the AWSReservedSSO_ prefix and random suffix are looked up."
+  type        = list(string)
+  default = [
+    "InfraEngineer-BreakGlass",
+  ]
+}
+
 variable "cluster_readonly_role_arns" {
-  description = "IAM role ARNs granted read-only EKS cluster access."
+  description = "IAM role ARNs granted read-only EKS cluster access. For Identity Center roles use cluster_readonly_sso_permission_sets instead."
   type        = list(string)
   default = [
     "arn:aws:iam::475661607190:role/Engineering_ReadOnly",
+    "arn:aws:iam::475661607190:role/Engineering_FullAccess",
+  ]
+}
+
+variable "cluster_readonly_sso_permission_sets" {
+  description = "IAM Identity Center permission set names granted read-only EKS cluster access. Names only, e.g. BasicEngineer-Standard; the AWSReservedSSO_ prefix and random suffix are looked up."
+  type        = list(string)
+  default = [
+    "BasicEngineer-ReadOnly",
+    "BasicEngineer-Standard",
+    "InfraEngineer-ReadOnlyAccess",
+    "InfraEngineer-Standard",
   ]
 }
 
