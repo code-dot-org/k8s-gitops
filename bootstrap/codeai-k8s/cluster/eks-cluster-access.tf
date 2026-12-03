@@ -1,24 +1,21 @@
 #============================================================
-# Who gets kubectl access: IAM roles -> EKS access entries
+# IAM Role Access for EKS
 #============================================================
 #
-# Two tiers, both cluster-wide:
+# Access is divided into two tiers:
 #   readonly -> AmazonEKSViewPolicy (no Secrets, no writes)
-#   admin    -> AmazonEKSClusterAdminPolicy
+#   admin    -> AmazonEKSClusterAdminPolicy (full access)
 #
 # Roles come from two places:
-#   - plain IAM roles, listed by ARN in var.cluster_*_role_arns
+#   - plain IAM roles, listed by ARN in var.cluster_*_role_arns. Once the org
+#     has migrated onto IAM Identity Center, we can remove these legacy ARNs.
 #   - IAM Identity Center permission sets, listed by NAME in
 #     var.cluster_*_sso_permission_sets and resolved to a role ARN below
 #
 # The cluster runs in authentication_mode = "API" (see eks-cluster.tf), so
 # these access entries are the only way an IAM principal gets into the
-# cluster. There is no aws-auth ConfigMap.
+# cluster. The deprecated aws-auth ConfigMap is not used.
 
-#------------------------------------------------------------
-# Identity Center permission set name -> provisioned role ARN
-#------------------------------------------------------------
-#
 # Identity Center provisions each permission set into this account as
 #   role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_<name>_<16 hex chars>
 # The hex suffix changes if the permission set is ever deleted and recreated,
@@ -47,10 +44,8 @@ locals {
   # Access entry key => principal ARN.
   #
   # Keys must be known at plan time, so plain roles are keyed by their ARN
-  # (which also matches how these entries were keyed before, avoiding a
-  # destroy/recreate) and Identity Center roles are keyed by permission set
-  # name. Access entries take the full role ARN, including the
-  # /aws-reserved/sso.amazonaws.com/ path.
+  # and Identity Center roles are keyed by permission set name. Access entries
+  # take the full role ARN, including the /aws-reserved/sso.amazonaws.com/ path.
   cluster_readonly_principals = merge(
     { for arn in var.cluster_readonly_role_arns : arn => arn },
     { for name in var.cluster_readonly_sso_permission_sets :

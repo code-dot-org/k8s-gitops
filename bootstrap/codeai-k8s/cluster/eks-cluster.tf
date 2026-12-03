@@ -61,15 +61,12 @@ module "eks" {
   # Map AWS IAM roles to cluster permissions (affects kubectl)
   #=============================================================
   #
-  # See: ./eks-cluster-access.tf for who is in each tier.
+  # See: ./eks-cluster-access.tf for specific role mappings.
   #
   # "API" means access entries are the only source of cluster access; the
-  # aws-auth ConfigMap is not consulted. Moving to "API" is one-way: EKS does
-  # not allow switching back to API_AND_CONFIG_MAP.
+  # aws-auth ConfigMap is deprecated and explicitly ignored in this mode.
   authentication_mode = "API"
 
-  # Do not give whichever identity runs `tofu apply` an implicit admin entry.
-  # Admins are listed explicitly in ./eks-cluster-access.tf.
   enable_cluster_creator_admin_permissions = false
 
   access_entries = local.cluster_access_entries
