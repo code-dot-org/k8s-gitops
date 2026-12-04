@@ -4,6 +4,11 @@ argo-cd:
 
   global:
     domain: argocd.k8s.code.org
+    # Chart 9.4.11 ships Argo CD v3.3.4. Pin the latest v3.3.x patch release
+    # until we move to a newer chart and minor version. The v3.3.19 CRDs are
+    # identical to the v3.3.4 CRDs that this chart installs.
+    image:
+      tag: v3.3.19
 
   dex:
     enabled: false
@@ -333,7 +338,7 @@ argo-cd:
   repoServer:
     env:
       # `git fetch` is shelled out through repo-server's exec path in Argo CD
-      # v3.3.4, so raise the 90s default exec timeout too for our heavy monorepo.
+      # v3.3, so raise the 90s default exec timeout too for our heavy monorepo.
       - name: ARGOCD_EXEC_TIMEOUT
         value: 600s
     resources:
