@@ -9,7 +9,7 @@ module "eks" {
   name               = var.cluster_name
   kubernetes_version = var.kubernetes_version
 
-  kms_key_administrators = var.cluster_admin_role_arns
+  kms_key_administrators = values(local.cluster_admin_principals)
 
   # See: ./eks-cluster-networking.tf
   vpc_id = local.vpc_id
@@ -60,26 +60,16 @@ module "eks" {
   #=============================================================
   # Map AWS IAM roles to cluster permissions (affects kubectl)
   #=============================================================
-  access_entries = merge(
-    { for arn in var.cluster_readonly_role_arns : arn => {
-      principal_arn = arn
-      policy_associations = {
-        cluster_view = {
-          policy_arn   = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSViewPolicy"
-          access_scope = { type = "cluster" }
-        }
-      }
-    } },
-    { for arn in var.cluster_admin_role_arns : arn => {
-      principal_arn = arn
-      policy_associations = {
-        cluster_admin = {
-          policy_arn   = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
-          access_scope = { type = "cluster" }
-        }
-      }
-    } }
-  )
+  #
+  # See: ./eks-cluster-access.tf for specific role mappings.
+  #
+  # "API" means access entries are the only source of cluster access; the
+  # aws-auth ConfigMap is deprecated and explicitly ignored in this mode.
+  authentication_mode = "API"
+
+  enable_cluster_creator_admin_permissions = false
+
+  access_entries = local.cluster_access_entries
 
   #============================================================
   # EKS Auto Mode: keep the common case boring and let AWS own it.
