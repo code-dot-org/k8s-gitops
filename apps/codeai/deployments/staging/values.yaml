@@ -1,4 +1,4 @@
-image: ghcr.io/code-dot-org/cdo-rails@sha256:661e9e459893a5fdc19001aabb14c43ceaf5e5e40f0ef8bf0ff1d875e4253b4a
+image: ghcr.io/code-dot-org/cdo-rails@sha256:8aa8be59b2398df180b35a267a13ab03eb29b6bd6804207c5f8addcec59fee48
 dnsName: studio.staging
 user:
   uid: 0
