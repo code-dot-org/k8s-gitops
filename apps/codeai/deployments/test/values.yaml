@@ -1,4 +1,4 @@
-image: ghcr.io/code-dot-org/cdo-rails@sha256:e93c5ed184804ebe867823750d68bfef948484e44ea95fc295a2c38348fa1c45
+image: ghcr.io/code-dot-org/cdo-rails@sha256:2ebf91a6a2fb6b67539e241e5a204577e5d6cb6b70164f2dc40e362f30c7edf2
 dnsName: studio.test
 user:
   uid: 0
